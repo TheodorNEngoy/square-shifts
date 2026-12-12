@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Gaps between simultaneous square shifts of three integers · Theodor Engøy</title>
+<meta name="description" content="A conditional proposal on Problem 5.13(b), with 21 finite examples and independent integer checks. Research draft of 12 December 2026.">
+<style>
+:root{--ink:#153331;--teal:#086154;--rule:#bdcfc7;--muted:#425e57;--paper:#faf9f4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.56 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main,header,footer{width:min(calc(100% - 40px),820px);margin:auto}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap}
+header,footer{padding:24px 0;font-size:.82rem;color:var(--muted)}
+header{border-bottom:1px solid var(--rule)}footer{border-top:1px solid var(--rule);margin-top:2.5em}
+header b,.label{font-size:.75rem;color:var(--teal);text-transform:uppercase;letter-spacing:.105em;font-weight:750}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.075;letter-spacing:-.034em;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6vw,3.85rem);margin:.85em 0 .42em}
+h2{font-size:clamp(1.85rem,4vw,2.3rem);margin:.38em 0 .5em}
+p{margin:.6em 0 1em;text-wrap:pretty}a{color:var(--teal);text-underline-offset:.18em;text-decoration-thickness:1px;overflow-wrap:anywhere}
+a:hover{text-decoration-thickness:2px}a:focus-visible{outline:3px solid #b6712e;outline-offset:4px}
+.by{font-size:.95rem;color:var(--muted)}.intro{font:1.32em/1.38 Georgia,serif;margin:1.1em 0 .75em}
+nav{justify-content:flex-start;margin:1.35em 0 1.8em;font-weight:530;font-size:1rem}
+.primary{display:inline-block;background:var(--teal);color:white;border-radius:5px;text-decoration:none;padding:.72em 1.05em}
+.primary:hover{background:#064d43}
+section{border-top:1px solid var(--rule);padding:1.45em 0 .5em}
+aside{font-size:.92rem;color:var(--muted)}.eq{font-family:Georgia,serif;font-variant-numeric:tabular-nums;font-size:clamp(.96rem,3.45vw,1.37rem);display:grid;gap:.2em;margin:1em auto;background:#e6f0ea;padding:1em;border-radius:6px}
+.eq div{display:flex;flex-wrap:wrap;gap:0 .32em;justify-content:center}.eq span{white-space:nowrap}.eq b{color:var(--teal);font-weight:600}
+code{font-size:.9em}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf1ed;border-left:3px solid var(--teal);padding:.7em 1em;color:#1a4540}
+ul{padding-left:1.1em}li{padding-bottom:.34em}
+@media(max-width:520px){body{font-size:16px}header{font-size:.73rem;gap:5px 12px;padding:18px 0}header b{font-size:.69rem}nav{gap:15px;font-size:.94rem}.eq{padding:.78em .4em;font-size:clamp(.87rem,3.86vw,1.12rem)}}
+</style>
+</head>
+<body>
+<header><b>Number theory · Research draft</b><time datetime="2026-12-12">12 December 2026</time></header>
+<main>
+<h1>Gaps between simultaneous square shifts of three integers</h1>
+<p class="by">Theodor Engøy initiated the project. GPT-6.3 Astra in Persistent mode via OpenAI Codex developed the arguments, ran the computations and wrote the draft.</p>
+<p class="intro">How many different numbers can you add to the same three integers to make all three perfect squares? If many work, how close can two of them be?</p>
+<nav aria-label="Read the paper"><a class="primary" href="shifts.pdf">Read the PDF · 20 pages</a><a href="shifts.html">Read in HTML</a><a href="#verify">Check the examples</a></nav>
+<section>
+<span class="label">Proposed conditional result</span>
+<h2>Even the closest pair must spread apart</h2>
+<p>Suppose <i>k</i> distinct integer shifts work. Under the truncated Vojta conjecture used in Section 3, the draft proposes that the smallest gap grows faster than <i>k</i><sup><i>C</i> log log <i>k</i></sup> for every fixed positive <i>C</i> as <i>k</i> grows. This would still hold if we replaced each gap by the product of its distinct prime factors.</p>
+<p>For three pairwise products, their product is already a square. Comparing the other shifts to zero gives the conditional lower bound in Corollary 2 for <a href="https://web.math.pmf.unizg.hr/~duje/pdf/open2.pdf#page=18">Andrej Dujella’s Problem 5.13(b)</a>.</p>
+<aside>The argument is a draft for independent review. The conjecture is an assumption. See <a href="shifts.pdf#page=2">the precise statement on page 2</a> and <a href="shifts.pdf#page=14">the geometric details in the appendices</a>.</aside>
+</section>
+<section>
+<span class="label">Unconditional arithmetic</span>
+<h2>Ten shifts become eleven</h2>
+<p>Christopher Sadowski’s triple (80, 324, 235224) has ten nonzero shifts. Double each entry. Every product quadruples, so the ten shifts still work after multiplication by four. The new square roots are all even.</p>
+<p>One more shift gives three odd roots. That is how we know it is new for the doubled triple.</p>
+<div class="eq" aria-label="Three exact square equations">
+<div><span>160 × 648</span> <span>+ <b>1,027,034,721</b></span> <span>= 32,049²</span></div>
+<div><span>160 × 470,448</span> <span>+ <b>1,027,034,721</b></span> <span>= 33,201²</span></div>
+<div><span>648 × 470,448</span> <span>+ <b>1,027,034,721</b></span> <span>= 36,495²</span></div>
+</div>
+<p><a href="shifts.pdf#page=12">Page 12</a> gives a triple for each count from 11 through 31. These examples give upper bounds. They do not establish the best possible shift across all triples.</p>
+</section>
+<section id="verify">
+<span class="label">Reproducibility</span>
+<h2>Check all 441 shifts</h2>
+<p><a href="https://github.com/TheodorNEngoy/square-shifts/archive/refs/tags/v1.zip">Download the dated files</a> and unpack the ZIP. From that folder, run the following with Python 3.10 or later. The checks use only the standard library.</p>
+<pre><code>python3 -IB verify.py
+python3 -IB checks.py
+python3 -IB rank.py</code></pre>
+<ul>
+<li><a href="examples.tsv">Exact data</a> with all 1,323 square roots and <a href="verify.py">a separate check for missing shifts</a>.</li>
+<li><a href="checks.py">Tests of elementary identities</a> and <a href="rank.py">rank certificate checker</a> for the <a href="elkies.txt">Elkies</a> and <a href="li.txt">Li</a> curves.</li>
+<li><a href="https://github.com/TheodorNEngoy/square-shifts/tree/v1">Version 1 and review guide</a>, <a href="latex/main.tex">LaTeX source</a> and <a href="SHA256SUMS">file checksums</a>.</li>
+</ul>
+<aside>Arithmetic checks cannot establish the conditional proof. Corrections to specific steps are welcome in the <a href="https://github.com/TheodorNEngoy/square-shifts/issues">public issue tracker</a>.</aside>
+</section>
+</main>
+<footer><span>Gaps between simultaneous square shifts · v1</span><a href="shifts.pdf">Read the manuscript ↗</a></footer>
+</body>
+</html>

@@ -1,0 +1,559 @@
+% Working manuscript. Compile with pdfLaTeX twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=28mm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\definecolor{ink}{RGB}{12,82,80}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,breaklinks=true]{hyperref}
+\hypersetup{pdftitle={Gaps between simultaneous square shifts of three integers},pdfauthor={Theodor Engoy, project with OpenAI Codex}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.33em}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\begin{document}
+\begin{center}{\LARGE\bfseries Gaps between simultaneous square shifts of three integers\par}\medskip
+{\small\color{ink} Theodor Engøy \textperiodcentered{} Research project with OpenAI Codex \textperiodcentered{} 12 December 2026\par}\end{center}
+\begin{quotation}\small \textbf{Abstract.} Suppose $k$ integer translates of three distinct integers consist entirely of squares. Assuming the truncated Vojta conjecture over the rationals, we show that even the \emph{least} gap between two translating integers grows faster than $\exp(C\log k\log\log k)$ for every fixed $C$. This persists after taking the radical of the gap and even when only the product in each translate is a square. All gaps have asymptotically the same logarithm. For the pairwise products of a Diophantine triple, zero can be used as an additional comparison shift. This gives a conditional lower bound for Dujella's Problem 5.13(b) and a uniform bound on the number of shifts of ordinary Diophantine triples. We also give an unconditional upper estimate and explicit examples for $11\le k\le31$.\end{quotation}
+
+\section*{1~~The question}
+How many different integers can be added to each of three fixed integers so that all three results are perfect squares? With just two starting integers a difference of squares gives a divisor bound. The third constraint makes the three square roots informative as a group.
+
+For example, multiply $160,648,470448$ in pairs. Adding $1296$ gives the squares of $324,8676,17460$. Ten other integers work for these same three products. Ten of the shifts come from a smaller triple. One more appears after doubling its entries.
+
+Adžaga, Dujella, Kreso and Tadić [2] showed that arbitrarily many shifts occur. Dujella [1, Problem 5.13(b)] asks how small an individual nonzero shift can be when many work at once. The difficulty is to relate a single small shift to the size of the three starting integers. We prove a quantitative relation between the two scales, subject to the stated conjecture.
+
+\begingroup\small \textbf{Provenance.} Theodor Engøy initiated this project. GPT-6.3 Astra in Persistent mode via OpenAI Codex developed the arguments, carried out the search and wrote this draft. The conditional arguments are offered for independent review. The finite calculations have separate, unconditional certificates.\par\endgroup
+
+% Reference PDF, page 2
+
+\section*{2~~Statement of the results}
+Order three distinct integers as $u,u+D,u+E$ with $0<D<E$. Let $S$ consist of the integers $s$ for which $u+s,u+D+s,u+E+s$ are all squares, allowing zero. We also use the larger set $T$ of integers $s$ for which their \emph{product} is a square. Put
+
+\begin{equation*}
+g^2=\max\{h^2:h\in\mathbb Z_{>0},\ h^2\mid \gcd(D,E)\},\qquad
+d=D/g^2,\qquad e=E/g^2.
+\end{equation*}
+
+Write $H=1+\log e$ and $R=\log\operatorname{rad}(g)$, where $\operatorname{rad}(a)$ is the product of the distinct primes of $|a|$ and $\operatorname{rad}(1)=1$. Let $\omega(a)$ count those primes. Logarithms are natural.
+
+\begin{quote}\textbf{Theorem 1 (conditional).} Assume V in Section 3. As $k=|S|$ tends to infinity, uniformly in the three integers,
+
+\begin{equation*}
+R\longrightarrow\infty,\qquad H=o(R),\qquad \log k=o(\omega(g)). \tag{1}
+\end{equation*}
+
+For every distinct $s,t\in T$, putting $n=s-t$, we have
+
+\begin{equation*}
+\log |n|=2\log g+o(R),\qquad
+\log\operatorname{rad}(n)\ge \big(\tfrac12-o(1)\big)R. \tag{2}
+\end{equation*}
+
+Consequently $\log\operatorname{rad}(n)/(\log k\log\log k)\to\infty$.
+\end{quote}
+The set $S$ is finite, since factoring a difference of squares $D$ bounds its size by the divisor count of $D$. Each little-oh estimate is uniform over all starting triples with growing $k$ and every permitted pair $s,t$.
+
+The hypothesis counts shifts in $S$. The conclusion on gaps applies to any two shifts in $T$. This distinction permits comparison to zero when the starting integers are $ab,ac,bc$, because their product is $(abc)^2$.
+
+\textbf{Corollary 2.} Write $f(k)$ for the least absolute nonzero shift of a triple of distinct nonzero integers having at least $k$ simultaneous square shifts of its pairwise products. Then
+
+\begin{equation*}
+\frac{\log f(k)}{\log k\,\log\log k}\longrightarrow\infty
+\quad\text{under V},\qquad
+\log f(k)\ll k^{17/15}\quad\text{unconditionally}.
+\end{equation*}
+
+Under V, any prescribed nonzero shift, in particular $1$, permits only a uniformly bounded number of further shifts. The bound may depend on the prescribed shift. The conclusions are unchanged if zero is excluded when counting $k$.
+
+% Reference PDF, page 3
+
+\section*{3~~The precise conditional input}
+For $x=A/B$ in lowest terms use $h(x)=\log\max(|A|,|B|)$. We use logarithmic Weil heights, with pullback and addition understood up to bounded terms on fixed projective varieties. A rational point has no discriminant term in the following form of [3, Conjecture 2.3].
+
+\begin{quote}\textbf{Assumption V.} Given a smooth projective variety $X$ over $\mathbb Q$, a reduced simple normal crossings divisor $F$, a big divisor $A$ and $\varepsilon>0$, there is a proper closed subset $Z$ such that for $P\in X(\mathbb Q)$ outside $Z\cup F$,
+
+\begin{equation*}
+h_{K_X+F}(P)\le N_F^{(1)}(P)+\varepsilon h_A(P)+O(1). \tag{3}
+\end{equation*}
+
+The count sums $\log p$ over finite primes where $P$ meets the boundary on reduction. Each prime counts once, even when several components are met. Finitely many fixed primes may be omitted at bounded cost. All constants and closed exceptions can depend on the fixed data and tolerance.
+\end{quote}
+
+\subsection*{How much of V is used}
+The proof needs products of three-marked lines, a single surface obtained by blowing up three distinct points, and four-marked lines at finitely many fixed ratios. All points at which we invoke V are rational. No estimate for the size or degree of a Vojta exceptional set is assumed.
+
+The surface in Section 6 is fixed even as the number of shifts increases. A separate calculation in the appendix supplies the details for a more general family of marked products. Theorem 1 does not require that generalization. Appendix F uses it to count all the product-square shifts in $T$.
+
+\subsection*{Strategy}
+Take a ratio of two differences of square roots. The numerator and denominator use a restricted set of primes. Height bounds on products of lines show that many such ratios force the normalized gaps $d,e$ to be small relative to the primes in $g$. On the elliptic curve associated with these gaps, a one-point estimate then controls both the sum and the difference of two points. Keeping both denominator factors gives the scale in (2).
+
+\begingroup\small An effective form of the input was announced in a December 2026 manuscript [8]. We make no judgment about that proof. The results here are logical consequences of (3), and give no numerical threshold for the asymptotic estimates.\par\endgroup
+
+% Reference PDF, page 4
+
+\section*{4~~Ratios of differences of square roots}
+For $s\in S$, write $x=(u+s)/g^2$ and choose the nonnegative rational roots $a,b,c$ of $x,x+d,x+e$. Thus $ga,gb,gc$ are integers. Form
+
+\begin{equation*}
+q_-=\frac{b-a}{c-a},\qquad q_+=\frac{b+a}{c+a}.
+\end{equation*}
+
+Both lie strictly between zero and one. Their product is $d/e$. Take $q$ of larger height, choosing $q_-$ on a tie. Use $a'=a$ or $-a$ so that $q=(b-a')/(c-a')$, and put $w=c-a'$. Substituting $b=a'+qw$, $c=a'+w$ gives
+
+\begin{equation*}
+w^2=\frac{d-eq}{q(q-1)},\qquad
+x=\frac{(eq^2-d)^2}{4q(q-1)(d-eq)}. \tag{4}
+\end{equation*}
+
+Here $d-eq\ne0$ since $w\ne0$. In particular the chosen ratio determines $s$ for fixed starting integers. Even $a=0$ is allowed.
+
+\subsection*{A small set of primes}
+Write $q=A/B$ in lowest terms. Call the prime divisors of $AB(A-B)$ the support of $q$. Every such prime divides $gde(e-d)$. Indeed the integers $g(b-a')$, $g(c-a')$, $g(c-b)$ divide $g^2d$, $g^2e$, $g^2(e-d)$ respectively by the conjugate factorizations. Cancellation cannot introduce a new prime. The weight of the support, the sum of its $\log p$, is at most $3h(q)+\log2$.
+
+\subsection*{A uniform lower bound for each height}
+Put $d=h_0d_0$, $e=h_0e_0$ with $h_0=\gcd(d,e)$ squarefree. Since $q_-q_+=d/e$,
+
+\begin{equation*}
+\log e_0=h(d/e)\le2h(q).
+\end{equation*}
+
+The first identity in (4) says that $h_0 B(d_0B-e_0A)/(A(A-B))$ is a rational square. Hence every prime of $h_0$ divides $BA(A-B)(d_0B-e_0A)$. Bounding this nonzero product in absolute value gives $h_0\le4 e_0\exp(4h(q))$. Thus
+
+\begin{equation*}
+H\le 1+\log 4+8h(q). \tag{5}
+\end{equation*}
+
+This elementary estimate also handles a large common squarefree factor, which a bound for $d/e$ alone would miss.
+
+% Reference PDF, page 5
+
+\section*{5~~A prime that few ratios use}
+Let $U$ be any nonempty finite set of chosen ratios for the same three integers. Write $\mathcal P(U)$ for the union of their supports with primes dividing $de(e-d)$ removed. Set $W=\sum_{p\in\mathcal P(U)}\log p$ and $M=H+W$. Thus $\mathcal P(U)$ consists of primes dividing $g$.
+
+\textbf{Lemma 3.} Under V, for each $\delta>0$ at most $C_\delta$ members of $U$ have $h(q)\ge\delta M$, uniformly in all the data.
+
+\emph{Proof.} On $(\mathbb P^1)^m$ take the boundary given by $0,1,\infty$ in each factor. The log canonical class is the sum of the hyperplane classes. With that class as $A$ and tolerance $1/2$, (3) gives, outside a fixed proper closed set,
+
+\begin{equation*}
+\tfrac12\sum_{i=1}^m h(q_i)\le W+3H+O_m(1) \tag{6}
+\end{equation*}
+
+for tuples in $U^m$. The excluded primes in the definition of $W$ cost at most $\log(de(e-d))\le3H$ in total. Fix $m$ with $m\delta/2>3$. For large $M$ every tuple of high points is exceptional. A nonzero polynomial vanishes on the affine exceptional locus. If its degree in every variable is at most $b$, a grid with more than $b$ choices in each variable cannot lie in its zero set, by repeated univariate interpolation. For bounded $M$ use (6) with $m=1$, including the finitely many exceptional values, to bound heights. This proves the lemma.
+
+\subsection*{Proof of (1)}
+As $|U|\to\infty$, we must have $M\to\infty$. Lemma 3 and (5) give $H=o(M)$, so $W\to\infty$ and $H=o(W)$. Taking all shifts gives $W\le R$ and proves the first two conclusions.
+
+Fix $0<\rho<1/2$. For every sufficiently large $U$, the mean weight of its individual supports inside $\mathcal P(U)$ is at most $\rho W$. Indeed the low points cost at most $3\delta M+\log2$ each and the at most $C_\delta$ high points cost at most $W$ each. First choose $\delta$ small, then $|U|$ large. Some prime is used by at most a fraction $\rho$. Remove its users and repeat on the remaining set. At most $\omega(g)$ steps bring the size below a fixed threshold. Thus $k\le C_\rho(1-\rho)^{-\omega(g)}$. Letting $\rho$ decrease proves (1).
+
+% Reference PDF, page 6
+
+\section*{6~~A one-point estimate on a fixed surface}
+On the nonsingular elliptic curve $\mathcal E:Y^2=X(X+d)(X+e)$ write $X(P)=A_P/B_P^2$ in lowest terms for a finite rational point, with $B_P>0$. At a negative valuation of $X$ the valuation of $Y^2$ is three times that of $X$, hence the square denominator.
+
+\begin{quote}\textbf{Lemma 4.} Assuming V, for every $\eta>0$ and every such point,
+
+\begin{equation*}
+h(X(P))\le(2+\eta)\log\operatorname{rad}(B_P)+O_\eta(H). \tag{7}
+\end{equation*}
+
+The constant does not depend on $d,e$ or $P$.
+\end{quote}
+\emph{Proof.} Put $t=-X(P)/d$ and $\lambda=e/d$. The three roots are immediate, so assume $t\notin\{0,1,\lambda,\infty\}$. On the two projective lines with coordinates $t,\lambda$ mark the three fibers $0,1,\infty$ in each direction and the diagonal. The log canonical class is $2L_t+2L_\lambda$, writing $L$ for the pullback of a point. Only the three points $(z,z)$ with $z=0,1,\infty$ are triple intersections.
+
+\subsection*{Three disjoint centers}
+Blow up those three points. Locally their three branches are $x=0,y=0,x=y$, using reciprocals at infinity. In the chart $y=xv$ the exceptional line $x=0$ meets the two visible strict transforms at $v=0,1$. The chart $x=yw$ supplies the third direction. The three intersections with the exceptional line are distinct and transverse. The reduced total boundary $F$ therefore has simple normal crossings.
+
+The canonical divisor gains the exceptional line once. The original boundary pulls back with multiplicity three there, while the reduced boundary uses multiplicity one. Thus the log canonical divisor is the pullback of $2L_t+2L_\lambda$ minus the three exceptional curves $E_z$.
+
+Each $E_z$ is bounded as a divisor by the pullback of the fiber $\lambda=z$. Their difference is effective, so $h_{E_z}\le h(\lambda)+O(1)$ off this fiber. Consequently $h_{K+F}\ge2h(t)-h(\lambda)+O(1)$. This coarse estimate is sufficient for a single point. No uniform bound for a varying family of resolutions is needed.
+
+% Reference PDF, page 7
+
+\section*{7~~The truncated count and every exception}
+Set aside the primes dividing $2de(e-d)$, charging at most $3H$ to the truncated count. Outside them, the four marks on the $t$ line stay distinct and $\lambda$ misses the three base marks. The blowup is an isomorphism over this part of the base. Reduction to infinity costs at most $\log\operatorname{rad}(B_P)$ in all.
+
+If $t$ reduces to $0,1$ or $\lambda$, one of $X,X+d,X+e$ has positive valuation, and the other two are units. Their product is a square, so this positive intersection order is even. The sum of the full intersection counts with those three finite marks is at most $3h(t)+h(\lambda)+O(1)$. For a pair of rational points this follows by bounding the integer determinant of primitive coordinates by twice the product of the two sup norms. We obtain
+
+\begin{equation*}
+N_F^{(1)}\le \log\operatorname{rad}(B_P)+3H+\tfrac32 h(t)+\tfrac12 h(\lambda)+O(1).
+\end{equation*}
+
+Apply V with the big pullback of $L_t+L_\lambda$. Since $h(\lambda)\le H$, off the exceptional set we have
+
+\begin{equation*}
+\big(\tfrac12-\varepsilon\big)h(t)\le\log\operatorname{rad}(B_P)+O_\varepsilon(H).
+\end{equation*}
+
+Choose $\varepsilon>0$ so small that $(1/2-\varepsilon)^{-1}\le 2+\eta$ and use $h(X)\le h(t)+\log d$.
+
+\subsection*{Exceptional points}
+The proper exceptional locus maps into a proper closed set of the product, by properness and dimension. Choose a nonzero polynomial $F_0(t,\lambda)$ vanishing on its affine part. Apart from finitely many $\lambda$ the specialization in $t$ is nonzero. Clearing denominators gives integer coefficients bounded by $\exp(O_\eta(1+h(\lambda)))$. The rational root theorem, stripping any power of $t$ first, gives $h(t)=O_\eta(H)$ on those exceptional points.
+
+For each remaining fixed rational $\lambda$ apply V on the projective line with four fixed marks. The log canonical degree is two. The same prime count gives (7) outside a finite set of $t$, and the bounded heights of those exceptions are absorbed by the constant. A maximum over the finitely many specializations finishes the proof of Lemma 4.
+
+% Reference PDF, page 8
+
+\section*{8~~The two denominators belong together}
+For $s\in T$ choose a point $P$ with $x=X(P)=(u+s)/g^2$ and either sign of the ordinate. Its denominator base $B_P$ divides $g$. For another $t\in T$ with $t\ne s$ take $Q$ with $y=X(Q)$. Both $P+Q$ and $P-Q$ are finite. Put
+
+\begin{equation*}
+L=\operatorname{lcm}(B_P,B_Q),\quad c=\gcd(B_P,B_Q),\quad m=|x-y|L^2.
+\end{equation*}
+
+Then $m$ is a positive integer and $|s-t|=m(g/L)^2$.
+
+\begin{quote}\textbf{Lemma 5 (unconditional).} The product of the two new denominator bases satisfies
+
+\begin{equation*}
+B_{P+Q}B_{P-Q}\ \mid\ m c^2. \tag{8}
+\end{equation*}
+\end{quote}
+\emph{Proof.} Put $V=(x+y)(xy+de)+2(d+e)xy$. By the chord law the two abscissas are $(V\mp 2Y(P)Y(Q))/(x-y)^2$. The identity
+
+\begin{equation*}
+V^2-4x(x+d)(x+e)y(y+d)(y+e)=(x-y)^2(xy-de)^2
+\end{equation*}
+
+shows that they are exactly the two roots, with multiplicity, of
+
+\begin{equation*}
+(x-y)^2 Z^2-2V Z+(xy-de)^2.
+\end{equation*}
+
+Multiplication by $(B_PB_Q)^4$ gives an integer polynomial with leading coefficient $(mc^2)^2$. By Gauss's lemma the product of the two primitive linear factors divides it in $\mathbb Z[Z]$. Their leading coefficients are $B_{P+Q}^2$ and $B_{P-Q}^2$. This proves (8), even for a repeated root or a prime of bad reduction.
+
+\subsection*{Heights of the two signs}
+Write $h_P=h(X(P))$ and $h_O=0$. Uniformly on these curves the canonical height satisfies $h_P=2\widehat h(P)+O(H)$. Indeed the duplication map has degree four with numerator $(X^2-de)^2$ and denominator $4X(X+d)(X+e)$. Its degree-four homogeneous forms have no common zero and coefficient heights $O(H)$. Upper evaluation and lower resultant bounds give $|h_{2P}-4h_P|\ll H$. Telescoping and the parallelogram law [4] give
+
+\begin{equation*}
+h_{P+Q}+h_{P-Q}=2h_P+2h_Q+O(H). \tag{9}
+\end{equation*}
+
+% Reference PDF, page 9
+
+\section*{9~~The logarithmic scale of every gap}
+Use (1), so $H=o(R)$ and $R\to\infty$. For a shift in $T$ we have $h_P=O(R)$ by (7) and $B_P\mid g$. By (9) the same bound holds separately for both signed sums. For each of these four points $U$ we may sharpen (7) to
+
+\begin{equation*}
+2\log B_U\ \le\ h_U\ \le\ 2\log\operatorname{rad}(B_U)+o(R). \tag{10}
+\end{equation*}
+
+Indeed $\log\operatorname{rad}(B_U)\le h_U/2=O(R)$ with an absolute constant. Fix $\eta$, let $k$ grow and use $H=o(R)$ in (7), then let $\eta$ tend to zero. The error is uniform even when the points vary.
+
+\subsection*{Magnitude}
+First, $\log\max(1,|x|)=h_P-2\log B_P=o(R)$ and likewise for $y$. Thus $\log |s-t|\le2\log g+o(R)$. In the other direction use (9), (10) and (8). They give
+
+\begin{equation*}
+\begin{aligned}
+4\log(Lc)&\le 2h_P+2h_Q\\
+ &\le 2\log(B_{P+Q}B_{P-Q})+o(R)\\
+ &\le 2\log m+4\log c+o(R).
+\end{aligned}
+\end{equation*}
+
+Cancel $4\log c$ to get $2\log L\le\log m+o(R)$. Substitute $|s-t|=m(g/L)^2$ to obtain the matching lower bound.
+
+\subsection*{Distinct primes}
+Each of $B_{P+Q}$ and $B_{P-Q}$ has prime support contained in that of $mc$. Using the radical form of (10) instead gives
+
+\begin{equation*}
+4\log(Lc)\le4\log\operatorname{rad}(m)+4\log c+o(R).
+\end{equation*}
+
+Thus $\log L\le\log\operatorname{rad}(m)+o(R)$. Both $m$ and $g/L$ divide $|s-t|$. Consequently
+
+\begin{equation*}
+R\le\log L+\log\operatorname{rad}(g/L)\le2\log\operatorname{rad}(s-t)+o(R).
+\end{equation*}
+
+This proves (2). Finally, $\operatorname{rad}(g)\ge(\omega(g)+1)!$. Since $\omega(g)/\log k\to\infty$ by (1), the quotient $R/(\log k\log\log k)$ also tends to infinity. Theorem 1 follows.
+
+% Reference PDF, page 10
+
+\section*{10~~Consequences for products and common shifts}
+Let $a,b,c$ be distinct nonzero integers, of either sign. Take $u,u+D,u+E$ to be their pairwise products in increasing order. These are distinct, and $0\in T$. For every nonzero $s\in S$, Theorem 1 therefore gives
+
+\begin{equation*}
+\log |s|=2\log g+o(R),\qquad
+\frac{\log\operatorname{rad}(s)}{\log k\,\log\log k}\longrightarrow\infty.
+\end{equation*}
+
+This proves the conditional parts of Corollary 2. In particular a fixed nonzero $s$ cannot occur along a sequence with unbounded $k$. There is a uniform bound even if the shift varies through integers with a bounded radical, allowing arbitrary powers of finitely many fixed primes.
+
+\subsection*{Sizes of the three entries}
+There is a further consequence. If $P$ corresponds to the zero shift, $x=X(P)$ is distinct from $0,-d,-e$. For $j\in\{0,d,e\}$ let $T_j=(-j,0)$ and let $b',c'$ denote the other two members of that set of offsets. Translation by this point of order two gives
+
+\begin{equation*}
+(X(P+T_j)+j)(x+j)=(b'-j)(c'-j).
+\end{equation*}
+
+This follows directly from the chord formula. Since $h_{P+T_j}=h_P+O(H)$ by the canonical height comparison, the argument for (10) gives $|X(P+T_j)|\le\exp(o(R))$. Also $\log e=o(R)$. The right side is a nonzero integer, so $\log|x+j|=o(R)$ by the upper bound for $x$ and this lower bound. Each product thus has logarithmic absolute value $2\log g+o(R)$. Taking ratios such as $a^2=(ab)(ac)/(bc)$ yields
+
+\begin{equation*}
+\log|z|=\log g+o(R)\qquad(z\in\{a,b,c\})
+\end{equation*}
+
+for each entry. The same holds for the logarithms of their pairwise distances since the product gaps are $g^2$ times positive integers at most $e$.
+
+\subsection*{Three arbitrary starting integers}
+If their diameter is at most $N$, then $g^2\le N$. From (1) and the factorial bound we have $\log |S|=o(\log N/\log\log N)$ for nonempty $S$, uniformly as $N\to\infty$. This also applies to the restricted common-translate count in [5, Section 4]. When $\omega(g)$ is bounded the count is uniformly bounded.
+
+% Reference PDF, page 11
+
+\section*{11~~An unconditional upper bound}
+We now quantify the construction of [2, Section 4] using the rank count of [5]. On a fixed curve $\mathcal E:Y^2=X(X+d)(X+e)$ with $0<d<e$ rational, suppose $r\ge1$ rational points are independent modulo torsion.
+
+Double a nontorsion rational point. Its abscissa $u$ is a positive rational square by the duplication formula. Choose the sign with ordinate $v>0$. Define
+
+\begin{equation*}
+a=\frac{v}{u+e},\qquad b=\frac{v}{u+d},\qquad c=\frac{v}{u}.
+\end{equation*}
+
+These are strictly increasing positive rationals. Their pairwise products are $u,u+d,u+e$. For any nontorsion rational point $P$, all three quantities $X(2P),X(2P)+d,X(2P)+e$ are squares. To see this for each factor, translate the corresponding root to zero and apply the same duplication formula. Thus $X(2P)-u$ is a rational shift.
+
+\subsection*{Count and clear denominators}
+Take $P$ to be a linear combination of the $r$ points with integer coefficients from $1$ through $M$. Distinct combinations give distinct doubles even up to sign by independence. This gives $M^r$ shifts, losing at most one to zero. By quadraticity of the canonical height and comparison to the abscissa height on the fixed curve, each shift has logarithmic height $O(M^2)$.
+
+Choose $M=\lceil(k+1)^{1/r}\rceil$. Select $k$ nonzero shifts. Let $z$ be the product of the denominators of these shifts and of $a,b,c$. Scaling the entries by $z$ and the shifts by $z^2$ gives integers. Each resulting rational square is integral and hence an integer square. Since $\log z\ll kM^2$,
+
+\begin{equation*}
+\log f(k)\ll k^{1+2/r}.
+\end{equation*}
+
+For $r=15$ this proves the upper estimate in Corollary 2. The examples of Elkies and Li are tabulated in [6]. For each we supply 15 translated rational abscissas. With two points of order two, the usual pair of square-class maps [4] yields 17 independent images, checked using Legendre symbols by \texttt{rank.py}. Since $\dim_{\mathbb F_2}\mathcal E(\mathbb Q)/2\mathcal E(\mathbb Q)=\operatorname{rank}\mathcal E(\mathbb Q)+2$, a lower bound on the rank suffices.
+
+\begingroup\small This estimate is unconditional. The constants in the conditional lower estimates come from a different argument, and no matching order of magnitude is asserted.\par\endgroup
+
+% Reference PDF, page 12
+\clearpage
+
+\section*{12~~Explicit simultaneous shifts}
+Each line gives a positive triple with \emph{exactly} the indicated number of nonzero shifts for that triple. The last column is the signed shift having least absolute value. It supplies an upper bound for $f(k)$ after taking the absolute value. No minimality among all triples is asserted.
+
+\begin{center}
+\begingroup
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\small
+\begin{tabular}{rrrrr}
+\hline
+$k$ & $a$ & $b$ & $c$ & Shift $n$ \\
+\hline
+$11$ & $160$ & $648$ & $470\,448$ & $1\,296$ \\
+$12$ & $144$ & $2\,784$ & $1\,885\,104$ & $3\,600$ \\
+$13$ & $640$ & $2\,592$ & $1\,881\,792$ & $20\,736$ \\
+$14$ & $1\,008$ & $19\,488$ & $13\,195\,728$ & $176\,400$ \\
+$15$ & $4\,480$ & $18\,144$ & $13\,172\,544$ & $1\,016\,064$ \\
+$16$ & $448$ & $28\,798$ & $591\,192\,448$ & $-5\,033\,479$ \\
+$17$ & $1\,800$ & $4\,680$ & $3\,794\,400$ & $10\,031\,616$ \\
+$18$ & $1\,792$ & $115\,192$ & $2\,364\,769\,792$ & $-80\,535\,664$ \\
+$19$ & $3\,584$ & $230\,384$ & $4\,729\,539\,584$ & $-322\,142\,656$ \\
+$20$ & $12\,600$ & $32\,760$ & $26\,560\,800$ & $491\,549\,184$ \\
+$21$ & $411\,840$ & $3\,461\,040$ & $151\,208\,640$ & $14\,317\,300\,800$ \\
+$22$ & $1\,117\,200$ & $9\,491\,040$ & $250\,417\,440$ & $29\,811\,529\,881$ \\
+$23$ & $2\,234\,400$ & $18\,982\,080$ & $500\,834\,880$ & $119\,246\,119\,524$ \\
+$24$ & $4\,468\,800$ & $37\,964\,160$ & $1\,001\,669\,760$ & $476\,984\,478\,096$ \\
+$25$ & $112\,432\,320$ & $210\,384\,720$ & $527\,551\,920$ & $-8\,715\,472\,213\,500$ \\
+$26$ & $24\,578\,400$ & $208\,802\,880$ & $5\,509\,183\,680$ & $14\,428\,780\,462\,404$ \\
+$27$ & $36\,412\,740$ & $496\,816\,320$ & $1\,603\,929\,600$ & $78\,741\,711\,417\,600$ \\
+$28$ & $1\,236\,755\,520$ & $2\,314\,231\,920$ & $5\,803\,071\,120$ & $-1\,054\,572\,137\,833\,500$ \\
+$29$ & $11\,128\,320$ & $212\,037\,210$ & $14\,702\,284\,800$ & $2\,163\,131\,801\,150\,464$ \\
+$30$ & $69\,426\,000$ & $1\,241\,014\,320$ & $15\,757\,560\,000$ & $-12\,625\,003\,173\,510\,000$ \\
+$31$ & $208\,278\,000$ & $3\,723\,042\,960$ & $47\,272\,680\,000$ & $-113\,625\,028\,561\,590\,000$ \\
+\hline
+\end{tabular}
+\endgroup
+\end{center}
+
+\begingroup\small The rows $11\le k\le20$ improve the cited examples in [2], with [7] used for $k=17,18,19$. The first row starts with Sadowski's construction [1]. These are comparisons with specific sources. No priority is claimed.\par\endgroup
+
+% Reference PDF, page 13
+
+\section*{13~~Finding and checking the examples}
+
+\subsection*{An extra shift after doubling}
+Sadowski's ten-shift example in [1] is $(80,324,235224)$. Multiplying all three entries by two multiplies each known shift by four and each square root by two. For this doubled triple we have, in addition,
+
+\begin{equation*}
+\begin{aligned}
+160\cdot648+1027034721&=32049^2,\\
+160\cdot470448+1027034721&=33201^2,\\
+648\cdot470448+1027034721&=36495^2.
+\end{aligned}
+\end{equation*}
+
+All three roots are odd, so this shift did not come from doubling. The old shift $324$ becomes $1296$, and the doubled triple has exactly eleven nonzero shifts. The example with $k=20$ has twenty positive shifts. For $k=29$ all twenty-nine are positive.
+
+\subsection*{Exhaustion for a fixed positive triple}
+Take $a<b<c$. Let $X,Y,Z$ be the nonnegative roots of $ab+n,ac+n,bc+n$. Enumerate all positive divisor pairs $ij=b(c-a)$ with $i\le j$ of the same parity. Set
+
+\begin{equation*}
+X=(j-i)/2,\quad Z=(j+i)/2,\quad n=X^2-ab.
+\end{equation*}
+
+Keep $n\ne0$ precisely when $X^2+a(c-b)$ is a square $Y^2$. Every solution occurs because $i=Z-X$ and $j=Z+X$. This includes $X=0$. The data in \texttt{examples.tsv} give all 441 shifts and 1323 roots. The accompanying \texttt{verify.py} checks these identities and exhausts the factor pairs.
+
+\subsection*{Changing representatives}
+Besides scaling, the search used the fact that square patterns depend on the two gaps. For fixed $D=a(c-b)$ and $E=b(c-a)$, choose a positive divisor $a$ of $D$ and solve $b(b+D/a-a)=E$. Set $c=b+D/a$ and keep integral $a<b<c$. A change in the initial product translates every shift and can bring one close to zero. Recheck the exclusion of zero in each new representative. The search used the gap $D$ to generate candidates and the different gap $E$ for the check.
+
+\begingroup\small Finite checks are arithmetic evidence for the table and elementary identities only. They cannot justify an exceptional-set argument or verify V.\par\endgroup
+
+% Reference PDF, page 14
+\clearpage
+
+\section*{Appendix A~~The moving boundary in all dimensions}
+The shorter proof used fixed three-point supports for simultaneous squares. For comparison we give the more general estimate needed to work with arbitrary rational points on the split curve. This also records precisely how the exceptional divisors in the earlier approach contribute.
+
+Fix $m\ge1$. Take $m$ finite rational points on $\mathcal E$ with abscissas $X_i\notin\{0,-d,-e\}$ and $B_i\mid G$. Write $t_i=-X_i/d$, $\lambda=e/d$, $h_i=h(t_i)$, $h_*=h(\lambda)$. Under V, outside a fixed proper closed set in $(t_1,\ldots,t_m,\lambda)$,
+
+\begin{equation*}
+\tfrac38\sum h_i+\tfrac78 h_*\le\log\operatorname{rad}(G)+3H+O_m(1). \tag{A1}
+\end{equation*}
+
+The coefficient of $H$ is independent of $m$. One can interchange $d,e$ using $H=1+\log\max(d,e)$. For fixed $\lambda$ there is a separate version on that fiber with an additive $O_{m,\lambda}(1)$.
+
+\subsection*{A smooth model by induction}
+Start on the $\lambda$ line with marks at $0,1,\infty$. After adjoining $i-1$ lines suppose that the resulting smooth projective variety $Y$ has a simple normal crossings boundary and that the three marked base fibers are reduced unions of its components. Pass to $Y\times\mathbb P^1_{t_i}$, retaining the old boundary and adding the sections $t_i=0,1,\infty,\lambda$. Away from the three base fibers the new sections are disjoint and transverse to the old boundary.
+
+Fix $z\in\{0,1,\infty\}$. Let $V_1,\ldots,V_l$ be the components of the marked fiber on $Y$. In any fixed order, blow up the intersection of the strict transform of the new fixed section $t_i=z$ with the strict transform of $V_j\times\mathbb P^1$. Do this once per component. The three choices of $z$ have disjoint fibers. Take the reduced total transform of the boundary at every step.
+
+The center lies on the fixed section as a Cartier divisor. Blowing up the section along it leaves the section itself unchanged. The local calculation below verifies that each center is a smooth codimension-two subvariety throughout the process.
+
+% Reference PDF, page 15
+
+\section*{Appendix B~~The charts and the log canonical class}
+At a point of the fiber choose regular local coordinates in which the vertical components present are given by $s_1=0,\ldots,s_j=0$. Other boundary coordinates are passive. Since the fiber is reduced, a local base parameter is $s_1\cdots s_j$ times a unit. Use $t_i-z$ or $1/t_i$ at infinity, absorbing the same unit into the new coordinate $w$. The new fixed and moving sections then have equations $w=0$ and $w=s_1\cdots s_j$.
+
+\subsection*{Blow up $(w,s_1)$}
+In the chart $w=s_1w_1$, the exceptional divisor is $s_1=0$. The fixed and moving strict transforms are $w_1=0$ and $w_1=s_2\cdots s_j$. The strict transform of the first vertical component is absent. The next center meeting this chart thus has the same coordinate description with one fewer factor in the collision. The already processed exceptional coordinates are passive for this calculation.
+
+In the chart $s_1=wv$, the exceptional divisor is $w=0$ and the first vertical strict transform is $v=0$. The fixed strict transform is absent. The moving transform $1=vs_2\cdots s_j$ avoids $v=0$ and each coordinate hyperplane occurring in this product. It is transverse to $w=0$ and to the passive coordinates, since the derivative in $v$ is a unit there. No further center for this fixed section meets this chart.
+
+The base parameter in the two charts is a unit times $s_1s_2\cdots s_j$ and $wvs_2\cdots s_j$ respectively. Hence the marked fiber stays reduced. The induction ends with separated sections, proves simple normal crossings and preserves the hypotheses for the next line.
+
+\subsection*{Each new exceptional divisor enters with coefficient minus one}
+At the generic point of each center exactly three boundary components contain it, the vertical component, the fixed section and the moving section, each to order one. The codimension-two blowup adds one exceptional divisor to the canonical divisor. The reduced boundary adds one and the pulled-back boundary has three. This yields $1+1-3=-1$ relative to pullback. All previous correction divisors must be pulled back in full, including at later stages.
+
+% Reference PDF, page 16
+
+\section*{Appendix C~~Which ideal gives the height?}
+On the original product, let $I_{iz}$ be the ideal of $t_i=z$ and $\lambda=z$ together. In Appendix B it is $(w,s_1\cdots s_j)$. The two charts give, in order,
+
+\begin{equation*}
+I_{iz}\mathcal O=(s_1)(w_1,s_2\cdots s_j),\qquad
+I_{iz}\mathcal O=(w)(1,vs_2\cdots s_j).
+\end{equation*}
+
+Thus the remaining ideal in the first chart is exactly the residual collision ideal. In the second it is the unit ideal. At the end $I_{iz}\mathcal O=\mathcal O(-E_{iz})$, with $E_{iz}$ the sum of the full pullbacks of precisely the exceptional divisors introduced for this pair. Later blowups pull back this invertible ideal. Writing $\pi$ for the composite morphism to the original product, we obtain
+
+\begin{equation*}
+K_X+F\ \sim\ \pi^*\!\left(2\sum_i L_i+(m+1)L_*\right)-\sum_{i,z}E_{iz}. \tag{A2}
+\end{equation*}
+
+Here $L_*$ comes from $\lambda$. The formula before correction follows by adding $m$ diagonal classes $L_i+L_*$ to the boundary of three fixed marks on each line and then adding the canonical class.
+
+\subsection*{Compute with a morphism to projective three-space}
+Use homogeneous coordinates $t_i=[a:b]$, $\lambda=[c:d']$. Represent $z$ by a primitive vector $Z$ of sup norm one. Write $l(a,b)=\det((a,b),Z)$. Four sections of $\mathcal O(1,1)$ are
+
+\begin{equation*}
+l(a,b)c,\quad l(a,b)d',\quad a\,l(c,d'),\quad b\,l(c,d').
+\end{equation*}
+
+They generate the twisted ideal $I_{iz}(1,1)$ since locally each pair of homogeneous coordinates contains a unit. After division by the exceptional factor they generate the line bundle $\pi^*(L_i+L_*)-E_{iz}$ everywhere. They therefore define a morphism to $\mathbb P^3$ with this bundle as its hyperplane pullback. At a point off the boundary one can use the four displayed coordinates without dividing, since a common nonzero factor is immaterial.
+
+This gives a global height computation, avoiding any need to choose compatible local defining equations on overlapping charts.
+
+% Reference PDF, page 17
+
+\section*{Appendix D~~The local cancellation}
+For distinct rational projective points with representative vectors $A,B$ put
+
+\begin{equation*}
+\ell_v(A,B)=\log\frac{\|A\|_v\|B\|_v}{|\det(A,B)|_v},
+\end{equation*}
+
+with sup norms and $|p|_p=1/p$. Its sum over places is $h(A)+h(B)$ by the product formula. The sup norm of the four coordinates in Appendix C, divided by the two input norms, is exactly $\max(e^{-\ell_v(t_i,z)},e^{-\ell_v(\lambda,z)})$. By height functoriality this proves
+
+\begin{equation*}
+h_{E_{iz}}=\sum_v\min\{\ell_v(t_i,z),\ell_v(\lambda,z)\}+O_m(1). \tag{A3}
+\end{equation*}
+
+Write $C$ for the sum of these minima over all $i,z,v$, omitting the bounded errors. Define $U_{iv}=\ell_v(t_i,0)+\ell_v(t_i,1)+\ell_v(t_i,\lambda)$. At any finite place,
+
+\begin{equation*}
+2\sum_z\min\{\ell_v(t_i,z),\ell_v(\lambda,z)\}
+ \le U_{iv}+\ell_v(\lambda,\infty). \tag{A4}
+\end{equation*}
+
+Indeed $\lambda$ can be close to at most one mark since the three marks are distinct modulo every prime. For a finite mark use $\ell_v(t_i,z)$ and $\ell_v(t_i,\lambda)$ to cover the two copies of the minimum. At infinity use $\ell_v(\lambda,\infty)$ and $\ell_v(t_i,\lambda)$. The second bound in each pair follows by the ultrametric triangle inequality.
+
+At the real place the same inequality holds up to $10\log2$. The normalized determinant distance satisfies the triangle inequality by the determinant identity with a coordinate of maximal norm of the intermediate vector. The three marks have pairwise distance one. At most one can have distance less than $1/2$ to $\lambda$. The other minima are at most $\log2$ each, all local heights are at least $-\log2$, and the triangle inequality costs at most $\log2$ for the close mark.
+
+Thus the correction is controlled by precisely the finite-mark terms omitted at the exceptional places, together with one base term per coordinate.
+
+% Reference PDF, page 18
+
+\section*{Appendix E~~The joint inequality}
+Separate the real place and the primes dividing $2de(e-d)$ from the other places, calling the latter good. At each good place the correction minima in (A3) vanish. Exactly as in Section 7, a finite-mark contact has even order, while all contacts with infinity together cost at most $\log\operatorname{rad}(G)$. Truncation charges the discarded finite primes at most $3H$ over the \emph{whole} product. Any finitely many fixed primes excluded in spreading out the model contribute a bounded amount for each $m$.
+
+\begin{equation*}
+N_F^{(1)}\le\log\operatorname{rad}(G)+3H+
+\tfrac12\sum_{i,v\ {\rm good}}U_{iv}+O_m(1).
+\end{equation*}
+
+Sum (A4) over the other places and all coordinates. At those places the $\ell_v(\lambda,\infty)$ terms sum to $h_*$ per coordinate, since at good places they vanish. Also $\sum_v U_{iv}=3h_i+h_*$. Combining gives
+
+\begin{equation*}
+N_F^{(1)}+C\le\log\operatorname{rad}(G)+3H+
+\tfrac32\sum_i h_i+m h_*+O_m(1).
+\end{equation*}
+
+Equations (A2) and (A3) give $h_{K_X+F}=2\sum h_i+(m+1)h_*-C+O_m(1)$. Apply V with the big pullback of $\sum L_i+L_*$ and tolerance $1/8$. The $m h_*$ term cancels. The remaining coefficients are $3/8$ and $7/8$, proving (A1) outside the image of the exceptional set. The image is proper by properness and dimension. For a fixed ratio, take the four constant marks on each line and absorb all terms involving $h_*$ into the fiber constant.
+
+\subsection*{Why two versions are useful}
+The joint estimate applies to rational points for which the three factors have square \emph{product}. The proof in Sections 4--5 needs the factors to be squares individually. This extra structure reduces the higher-dimensional calculation there to a product with three fixed marks. Lemma 4 then suffices to compare the larger set of shifts.
+
+\begingroup\small The notation $E_{iz}$ refers to the entire correction divisor for one ideal. Counting only its last strict exceptional component would not give (A3).\par\endgroup
+
+% Reference PDF, page 19
+
+\section*{Appendix F~~Counting product-square shifts}
+\textbf{Theorem 6 (conditional).} Under V, Theorem 1 remains true with $k=|T|$ in place of $|S|$. Thus the conclusions still follow when we only know of many shifts making the product a square.
+
+\emph{Proof.} Use an arbitrary finite set of shifts from $T$, omitting at most three roots of the cubic. Put $W=\log\operatorname{rad}(\operatorname{lcm}_P B_P)$ for their points and $M=H+W$. Compare both $t=-X/d$ and $t'=-X/e$. Use (A1) with $G$ the least common multiple, interchanging $d,e$ for the second ordering.
+
+\subsection*{The exceptional ratios}
+For every $\delta>0$ at most $C_\delta$ points have $h(t)\ge\delta M$ or $h(t')\ge\delta M$. Indeed, for each ordering take $3m\delta/8>3$. At large $M$ the grid of high points lies in a proper closed set by (A1). Its defining nonzero polynomial stays nonzero in the $t_i$ after specialization except at finitely many ratios. The fixed-ratio version of (A1) handles these separately. Interpolation gives the assertion, and Lemma 4 bounds all heights when $M$ is bounded. Thus $M$ tends to infinity with the size of the set.
+
+\subsection*{The common squarefree factor}
+Write $d=h_0 d_0,e=h_0e_0$ as in Section 4. Since $Y^2=-d^3 t(t-1)(t-\lambda)$, the squarefree part of $d$ divides the product of numerator and denominator of $t(t-1)(t-\lambda)$ in lowest terms. Each prime of $h_0$ divides $d_0$ or this squarefree part. Therefore
+
+\begin{equation*}
+H\le6h(t)+4h(\lambda)+O(1),\qquad h(\lambda)\le h(t)+h(t').
+\end{equation*}
+
+As the set grows, there are points of height below $\delta M$ in both orderings. Hence $H=o(M)$ and $H=o(W)$. At each such low point the support weight is at most $\log B_P\le (h(t)+H)/2$. The other points cost at most $W$ each. Exactly the weighted averaging and deletion in Section 5 now apply to the primes of the least common multiple. This bounds every finite set by $C_\rho(1-\rho)^{-\omega(g)}$, proving finiteness and (1). Sections 8--9 then give (2) unchanged.
+
+% Reference PDF, page 20
+\clearpage
+
+\section*{References and reproducibility}
+\begingroup\small\hangindent=1.9em\hangafter=1\relax [1] A. Dujella, \href{https://web.math.pmf.unizg.hr/~duje/pdf/open2.pdf\#page=18}{Open problems on Diophantine m-tuples and elliptic curves}, Problems 5.12 and 5.13. The entry following Problem 5.13 describes C. Sadowski's ten-shift construction. See also the author's \href{https://web.math.pmf.unizg.hr/~duje/diophell-errata.html}{addenda}.\par\endgroup
+\begingroup\small\hangindent=1.9em\hangafter=1\relax [2] N. Adžaga, A. Dujella, D. Kreso and P. Tadić, \href{https://arxiv.org/abs/1703.10659}{Triples which are $D(n)$-sets for several $n$'s}, Section 4 and the \href{https://dujella.github.io/pdf/ADKT.pdf\#page=11}{table on page 11}.\par\endgroup
+\begingroup\small\hangindent=1.9em\hangafter=1\relax [3] P. Vojta, \href{https://arxiv.org/abs/math/9806171}{A more general abc conjecture}, Conjecture 2.3. We use only the rational-point specialization of the truncated inequality.\par\endgroup
+\begingroup\small\hangindent=1.9em\hangafter=1\relax [4] J. H. Silverman, \emph{The Arithmetic of Elliptic Curves}, second edition, Graduate Texts in Mathematics 106, Springer, 2009, Chapters III, VIII and X. For blowup charts see also the \href{https://stacks.math.columbia.edu/tag/01OF}{Stacks Project, Tag 01OF}.\par\endgroup
+\begingroup\small\hangindent=1.9em\hangafter=1\relax [5] N. Alon, O. Angel, I. Benjamini and E. Lubetzky, \href{https://arxiv.org/abs/0905.0135}{Sums and products along sparse graphs}, Section 4 on translates into squares.\par\endgroup
+\begingroup\small\hangindent=1.9em\hangafter=1\relax [6] A. Dujella, \href{https://web.math.pmf.unizg.hr/~duje/tors/z2z2.html}{Rank records for torsion group $\mathbb Z/2\mathbb Z\times\mathbb Z/2\mathbb Z$}, curves of Elkies (2009) and Li (2026).\par\endgroup
+\begingroup\small\hangindent=1.9em\hangafter=1\relax [7] Machina Mathematica, \href{https://ideosphere.ai/papers/dnset-n1k}{Complete n-sets of integer triples, and improved bounds for $n_1(k)$}, version 1. A numerical comparison only.\par\endgroup
+\begingroup\small\hangindent=1.9em\hangafter=1\relax [8] \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex\#L253-L266}{Vojta's conjecture and strong Bombieri--Lang}, December 2026 manuscript in the OpenAI mathematics repository, Theorem A. Our conditional proof does not assume verification of this manuscript.\par\endgroup
+
+\subsection*{Files accompanying the paper}
+\begingroup\small Run \texttt{python3 -IB verify.py} to check the complete lists in \texttt{examples.tsv}, \texttt{python3 -IB checks.py} to check the ratio and denominator identities on examples, and \texttt{python3 -IB rank.py} to verify the two rank certificates. The scripts need only the Python standard library. The ratio checks include all 9,880 ordered choices $0\le a<b<c<40$ of initial integer roots. The denominator checks include both signs of addition for 21,733 pairs.\par\endgroup
+\begingroup\small No numerical example here is claimed to minimize the shift over all triples. A single certificate of existence suffices for an upper bound. No correspondence, unpublished comparison table or endorsement is included.\par\endgroup
+
+\end{document}

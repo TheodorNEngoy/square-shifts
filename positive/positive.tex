@@ -1,0 +1,105 @@
+% Review draft. Compile twice with pdfLaTeX or Tectonic.
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=24mm,bottom=23mm,left=24mm,right=24mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern,microtype,booktabs,xcolor,enumitem}
+\usepackage{hyperref}
+\definecolor{pine}{RGB}{17,89,86}
+\definecolor{slate}{RGB}{25,50,69}
+\hypersetup{colorlinks=true,urlcolor=pine,citecolor=pine,linkcolor=pine,
+pdftitle={A positive quadruple with three positive shifts},pdfauthor={Theodor Engoy project with OpenAI Codex}}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.25em}
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=2pt,topsep=4pt}
+\pagestyle{myheadings}
+\markboth{}{\small\sffamily\color{pine}DIOPHANTINE QUADRUPLES\hfill DRAFT FOR REVIEW\quad}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\htn}{\operatorname{ht}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ang}{\operatorname{angle}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\dif}{\mathcal D}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\area}{\operatorname{area}}
+\begin{document}
+
+\noindent{\fontsize{18.4}{22}\selectfont\bfseries\color{slate}
+A positive quadruple with three positive shifts\par}
+\vspace{5pt}
+\noindent{\sffamily\small Theodor Eng\o y project\hfill 13 December 2026}
+\par\vspace{12pt}
+
+\noindent A set of four distinct integers is a $D(n)$-quadruple if the product of any two
+different members, plus $n$, is a perfect square. Krzysztof Wojewoda answered
+\href{https://dujella.github.io/pdf/open2.pdf\#page=18}{Dujella's Problem 5.14} with a quadruple containing a negative number.
+In his \href{https://dujella.github.io/diophell-errata.html}{addendum to \S5.4.2}, Dujella asks whether
+all four numbers can be positive.
+
+\begin{proposition}
+There are four distinct positive integers forming a $D(n)$-quadruple
+for three distinct positive integers $n$.
+\end{proposition}
+
+\begin{proof}
+Take the four numbers
+\[
+ (a,b,c,d)=(119164,\ 1026256,\ 21437500,\ 132137500)
+\]
+and the three shifts
+\[
+ n_1=1323465775625,\quad n_2=23894842160000,\quad n_3=65800285040000.
+\]
+Each of the last three columns gives an integer whose square equals the product
+$P$ in that row plus the indicated shift.
+\begin{center}
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Pair & Product $P$ & $\sqrt{P+n_1}$ & $\sqrt{P+n_2}$ & $\sqrt{P+n_3}$\\
+\midrule
+$ab$ & 122292769984 & 1202397 & 4900728 & 8119272\\
+$ac$ & 2554578250000 & 1969275 & 5142900 & 8267700\\
+$ad$ & 15746033050000 & 4131525 & 6296100 & 9030300\\
+$bc$ & 22000363000000 & 4829475 & 6774600 & 9370200\\
+$bd$ & 135606902200000 & 11701725 & 12629400 & 14191800\\
+$cd$ & 2832697656250000 & 53235525 & 53447100 & 53837700\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, $119164\cdot1026256+1323465775625=1202397^2$.
+The table verifies all six pairs for each of the three shifts.
+\end{proof}
+
+\noindent{\bfseries\color{pine}How the example was found.}
+Look for rational numbers $x$ for which $x^2+D$ and $x^2+F$ are also squares.
+For $D=85215$ and $F=243423$, three useful pairs of such numbers are
+\[
+ (1847/25,3271),\qquad (121,719),\qquad (1777/7,9199/31).
+\]
+For each pair $(x,y)$ plot the point $(x^2+y^2,x^2y^2)$. These three points
+lie on a line of slope $U=44969/9$. Thus $(x^2-U)(y^2-U)$ is the same for
+all three pairs. This is the identity $ab\cdot cd=ac\cdot bd=ad\cdot bc$
+needed for opposite products. In this instance multiplying the six values
+$x^2-U$ and $y^2-U$ by $16275^2$ gives exactly those products, in that order.
+The three shifts are $16275^2$ times $U,U+D,U+F$.
+
+\vfill
+\noindent\rule{\linewidth}{0.35pt}\par
+\noindent{\small Theodor Eng\o y initiated the project. GPT-6.3 Astra in Persistent mode via
+OpenAI Codex designed and ran the search, checked the example and drafted this note.
+Independent review is welcome. No claim of priority is made.\par}
+\end{document}

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An all-positive example for the question following Dujella’s Problem 5.14. Try each of the three additions and check all eighteen squares.">
+<title>Four numbers, eighteen squares · Theodor Engøy</title>
+<style>
+:root{--ink:#102c39;--paper:#faf9f4;--card:#fffefa;--soft:#48606c;--hair:#ccd6d1;--green:#036652;--mint:#e6f4ed;--rust:#94371c;--sand:#f9e8dd;font-family:system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:0}main,header,footer{width:min(100% - 3rem,1010px);margin:auto}a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #006bba;outline-offset:3px}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}header{border-top:4px solid var(--ink);padding:17px 0;font-size:.87rem}header a{font-weight:600}header span{display:inline-flex;gap:10px;align-items:center}header span:before{content:"";width:11px;height:11px;background:var(--green);display:inline-block;box-shadow:3px 3px 0 var(--paper),5px 5px 0 var(--green);margin-right:3px;position:relative;top:-2px}
+main{margin-top:clamp(25px,5vw,60px)}section{min-width:0}.opening{display:grid;grid-template-columns:4fr 5fr;gap:clamp(32px,5vw,56px);align-items:start}h1,h2,.answer{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.045em;text-wrap:balance}h1{font-size:clamp(2.8rem,5.6vw,4.04rem);line-height:1.02;margin:0 0 1.45rem}h1 em{font-weight:400;color:var(--green)}h2{font-size:2.15rem;line-height:1.08;margin:0 0 1rem}
+p{line-height:1.57;margin:.8rem 0}p:last-child{margin-bottom:0}.lead{font-size:1.14rem;color:var(--soft);line-height:1.56;text-wrap:pretty}.lead strong{color:var(--ink);font-weight:650}.numbers{display:grid;grid-template-columns:auto auto;gap:10px 16px;border-block:1px solid var(--hair);padding:18px 0;margin:24px 0 0;font-weight:600;font-size:clamp(1.05rem,1.85vw,1.25rem);letter-spacing:-.025em}.numbers span{display:flex;align-items:baseline;gap:9px}.numbers i{font:italic 1.3em/1 Georgia,serif;color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--hair);border-radius:18px;padding:clamp(17px,2.6vw,30px);box-shadow:0 4px 0 #023f3010}.steps{display:grid;gap:6px;grid-template-columns:repeat(3,1fr);margin:0 0 20px}
+button{border:1px solid var(--hair);background:transparent;color:var(--ink);border-radius:9px;font:inherit;font-weight:600;cursor:pointer;touch-action:manipulation;min-height:44px}button:hover{background:#ebf2ee}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.tag{font-size:.77rem;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--soft)}.amount{font-size:clamp(1.52rem,3.12vw,2.15rem);font-weight:630;line-height:1.26;letter-spacing:-.035em;color:var(--rust);padding:2px 0 15px;overflow-wrap:anywhere}.tag+.amount{margin-top:1px}
+.eq{border-top:1px solid var(--hair)}summary{list-style:none;cursor:pointer;padding:11px 1px;display:flex;align-items:center;gap:8px;font-size:1.04rem}summary::-webkit-details-marker{display:none}summary:after{content:"+";margin-left:auto;color:var(--soft);font-size:1.05rem;width:.7em;text-align:center}details[open]>summary:after{content:"−"}summary:hover{background:#f0f6f1}.pair{font:italic 1.32rem/1 Georgia,serif;min-width:2.15em}.shift{color:var(--rust);font:italic 1.18rem/1 Georgia,serif}.root{color:var(--green);font-weight:680;letter-spacing:-.01em}.root.no{font-size:.88rem;color:var(--ink)}.full{padding:3px 0 15px;line-height:1.58;overflow-wrap:anywhere;font-size:.98rem}.full span{display:block}.full .plus{color:var(--rust)}.line{border-top:1px solid var(--hair);padding-top:13px}.check{font-size:.9rem;color:var(--green);font-weight:650}.edge{min-height:40px;padding:7px 12px;font-size:.88rem;color:var(--soft)}.notes{font-size:.89rem;color:var(--soft);margin:12px 1px 0}.card .notes{font-size:.85rem}
+#inputBox{margin-bottom:15px}label{display:block;font-size:.9rem;color:var(--soft);margin:0 0 7px}input{width:100%;padding:.52rem;font-size:1.18rem;color:var(--rust);border:1px solid var(--hair);background:white;border-radius:6px}
+.rest{border-top:1px solid var(--hair);margin-top:clamp(38px,6vw,72px);padding:35px 0 0;display:grid;grid-template-columns:4fr 5fr;gap:clamp(32px,5vw,56px)}.rest p{font-size:1.01rem;line-height:1.65}.rest ul{list-style:none;padding:0;line-height:2;margin:15px 0 0}.rest ul a{display:inline-block;padding:3px 0}
+footer{padding:26px 0 32px;margin-top:35px;border-top:1px solid var(--hair);align-items:baseline;color:var(--soft);font-size:.86rem}footer p{margin:0;max-width:690px}footer time{white-space:nowrap}
+[hidden]{display:none!important}
+@media(max-width:820px){main,header,footer{width:min(100% - 2.3rem,570px)}main{margin-top:22px}.opening,.rest{grid-template-columns:1fr;gap:19px}h1{font-size:clamp(2.4rem,10vw,3.4rem);margin-bottom:14px}h1 br{display:none}h1 em{white-space:nowrap}.lead{font-size:1.04rem;line-height:1.46}.numbers{font-size:clamp(.97rem,4.5vw,1.22rem);padding:14px 0;margin-top:17px}.card{padding:18px}.amount{font-size:clamp(1.24rem,6.15vw,1.98rem)}.rest{padding-top:25px;gap:32px}footer{display:block}footer time{display:block;margin-top:10px}.steps{margin-bottom:16px}.card .notes{line-height:1.44}summary{padding:10px 1px}.rest h2{font-size:1.8rem}}
+@media(max-width:369px){header{font-size:.77rem}main,header,footer{width:calc(100% - 1.7rem)}.numbers{gap:10px 6px}.numbers span{gap:5px}.card{padding:13px}.edge{font-size:.78rem;padding:5px 9px}.steps{font-size:.9rem}h1 em{white-space:normal}summary{gap:5px}.check{font-size:.81rem}.line{flex-wrap:wrap}}
+@media(max-width:315px){.numbers{font-size:.88rem}header{flex-wrap:wrap}summary{font-size:.92rem}.pair{font-size:1.07rem}.line{gap:6px}}
+@media print{.steps,.edge{display:none}.card{box-shadow:none}.opening,.rest{display:block}.card{margin:16pt 0;break-inside:avoid}header,footer,main{width:100%}h1 br{display:none}h1{font-size:34pt}.rest{padding:18pt 0;margin-top:0}.rest section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><span>Theodor Engøy</span><a href="positive.pdf">One-page proof ↗</a></header>
+<main>
+<div class="opening">
+<section>
+<h1>Four numbers.<br> <em>Eighteen squares.</em></h1>
+<p class="lead">Multiply each pair of these four numbers. You get six products.</p>
+<p class="lead">Can you add <strong>the same number</strong> to all six and turn every one into a perfect square? For these four, <strong>three different additions work.</strong></p>
+<div class="numbers" aria-label="The four positive integers">
+<span><i>a</i>119,164</span><span><i>b</i>1,026,256</span><span><i>c</i>21,437,500</span><span><i>d</i>132,137,500</span>
+</div>
+</section>
+<section class="card" aria-label="Check the six pairs">
+<noscript>All 18 calculations are in the <a href="positive.pdf">one-page proof</a>. The interactive check uses JavaScript.</noscript>
+<div id="demo" hidden>
+<div class="steps" role="group" aria-label="Choose the number to add">
+<button type="button" aria-pressed="true">First</button><button type="button" aria-pressed="false">Second</button><button type="button" aria-pressed="false">Third</button>
+</div>
+<div id="preset"><div class="tag">Add this amount to each product</div><div class="amount" id="n"></div></div>
+<div id="inputBox" hidden><label for="custom">Choose n, an integer up to 24 digits</label>
+<input id="custom" inputmode="text" autocomplete="off" spellcheck="false" maxlength="33" aria-describedby="err">
+<p id="err" class="notes" hidden>Enter a whole number, with up to 24 digits.</p></div>
+<div id="pairs"></div>
+<div class="line"><span id="count" class="check" aria-live="polite" aria-atomic="true"></span><button type="button" class="edge" id="try">Try adding 1 more</button></div>
+<p class="notes">Open a row to see the multiplication. Each square is checked with exact integer arithmetic in your browser.</p>
+</div>
+</section>
+</div>
+<div class="rest">
+<section>
+<h2>Why the signs matter</h2>
+<p>Andrej Dujella’s <a href="https://dujella.github.io/pdf/open2.pdf#page=18">Problem 5.14</a> allowed negative numbers. Krzysztof Wojewoda answered it with one negative number in his set of four.</p>
+<p>Dujella then <a href="https://dujella.github.io/diophell-errata.html">asked in §5.4.2</a> whether all four could be positive. These numbers give a yes. The three numbers we add are positive too.</p>
+</section>
+<section>
+<h2>Could a fourth addition work?</h2>
+<p>For these particular four numbers, we can check every possibility. The difference between the first two products must also be a difference of two squares.</p>
+<p>Factoring that difference leaves just 384 candidates. Exactly three pass all six tests. This says nothing about how many might work for another set of four.</p>
+<ul>
+<li><a href="positive.pdf">Read the proof and all 18 roots</a></li>
+<li><a href="verify.py" download>Check all 384 candidates with Python</a></li>
+<li><a href="find.py" download>Reconstruct the four numbers from two gaps</a></li>
+</ul>
+</section>
+</div>
+</main>
+<footer><p>Theodor Engøy initiated this project. GPT-6.3 Astra in Persistent mode via OpenAI Codex developed the search, found and checked the example, and wrote the note. Independent review is welcome. No claim of priority is made.</p><time datetime="2026-12-13">13 December 2026</time></footer>
+<script>
+'use strict';
+const a=[119164n,1026256n,21437500n,132137500n],shifts=[1323465775625n,23894842160000n,65800285040000n];
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('en-US'),buttons=[...document.querySelectorAll('.steps button')];
+const rows=[];
+function root(x){
+  if(x<0n)return null;
+  let l=0n,h=x+1n;
+  while(h-l>1n){const m=(l+h)>>1n;if(m*m>x)h=m;else l=m}
+  return l;
+}
+for(let i=0;i<3;i++)for(let j=i+1;j<4;j++){
+  const d=document.createElement('details');
+  d.className='eq';
+  d.innerHTML='<summary><span class="pair"></span><span class="shift"></span><span class="root"></span></summary><div class="full"><span></span><span class="plus"></span><span></span><span></span></div>';
+  d.querySelector('.pair').textContent='abcd'[i]+' × '+'abcd'[j];
+  d.querySelector('.full').firstElementChild.textContent=fmt(a[i])+' × '+fmt(a[j]);
+  rows.push([d,a[i]*a[j]]);$('pairs').appendChild(d);
+}
+function display(n){
+  let ok=0;
+  $('n').textContent='n = '+fmt(n);
+  for(const [node,p] of rows){
+    const z=p+n,r=root(z),yes=r!==null&&r*r===z;
+    if(yes)ok++;
+    node.querySelector('.shift').textContent='+ n';
+    const out=node.querySelector('.root');
+    out.classList.toggle('no',!yes);
+    out.textContent=yes?'= '+fmt(r)+'²':'is not square';
+    const words=node.querySelector('.full').children;
+    words[1].textContent=(n<0n?'− ':'+ ')+fmt(n<0n?-n:n);
+    words[2].textContent='= '+fmt(z);
+    words[3].textContent=yes?'= '+fmt(r)+'²':r===null?'Negative values cannot be integer squares.':'Between '+fmt(r)+'² and '+fmt(r+1n)+'²';
+  }
+  $('count').textContent=ok+' of 6 squares';
+}
+let active=0,custom=false;
+function choose(i){
+  active=i;custom=false;
+  buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+  $('preset').hidden=false;$('inputBox').hidden=true;$('err').hidden=true;$('pairs').hidden=false;
+  $('try').textContent='Try adding 1 more';
+  display(shifts[i]);
+}
+buttons.forEach((b,k)=>b.addEventListener('click',()=>choose(k)));
+$('custom').addEventListener('input',()=>{
+  const v=$('custom').value.trim(),ok=/^-?(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)$/.test(v)&&v.replace(/[-,]/g,'').length<=24;
+  $('err').hidden=ok;$('custom').setAttribute('aria-invalid',String(!ok));$('pairs').hidden=!ok;
+  if(ok)display(BigInt(v.replace(/,/g,'')));else $('count').textContent='No value to check';
+});
+$('try').addEventListener('click',()=>{
+  if(custom){choose(active);return}
+  custom=true;buttons.forEach(b=>b.setAttribute('aria-pressed','false'));
+  $('preset').hidden=true;$('inputBox').hidden=false;$('try').textContent='Back to example';
+  $('custom').value=String(shifts[active]+1n);$('custom').dispatchEvent(new Event('input'));$('custom').focus();$('custom').select();
+});
+choose(0);$('demo').hidden=false;
+</script>
+</body>
+</html>
